@@ -1,0 +1,15 @@
+name: Uji wajah - cinematic
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: tar xzf paket.tar.gz
+      - run: npm ci --no-audit --no-fund
+      - run: npx remotion render src/cine/index.tsx Cine out/uji_wajah.mp4 --gl=swangle --codec=h264 --crf=18 --timeout=900000
+      - uses: actions/upload-artifact@v4
+        with: {name: uji-wajah, path: out/uji_wajah.mp4}
